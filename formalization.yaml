@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: A uniform bound for semiprime Fermat pseudoprimes
+  description: For integers X ≥ 4 and 2 ≤ B ≤ X, at most 10 X^(3/4) (1 + (log X)²) positive integers
+    n ≤ X are products of two primes and satisfy B^(n−1) ≡ 1 modulo n. The count includes prime
+    squares and counts each integer once.
+  authors:
+  - Maxwell Flanagan
+  responsible_maintainers:
+  - Maxwell Flanagan
+  license: MIT
+sources:
+- title: 'Fermat pseudoprimes with two prime factors: an X^{3/4} bound uniform in the base'
+  authors:
+  - Maxwell Flanagan
+  type: paper
+  id: https://github.com/mfflanag1/bitsandpieces/blob/661e2e8d7907523e34cc82d6293f2f97163f1ffd/semiprime-fermat/paper/semiprime_fermat.pdf
+  location: Corollary 2, part (2)
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: On pseudoprime RSA moduli
+  authors:
+  - Florian Luca
+  - Dimbinaina Ralaivaosaona
+  - Jorge Jiménez Urroz
+  id: https://doi.org/10.1007/s13370-025-01338-1
+  type: paper
+  relationship: background
+  location: Theorem 3.1
+  note: Earlier base-two estimate discussed in the source paper. No result is imported as an axiom.
+related_formalizations:
+- title: Earlier Lean development in semiprime-fermat
+  id: https://github.com/mfflanag1/bitsandpieces/tree/661e2e8d7907523e34cc82d6293f2f97163f1ffd/semiprime-fermat/lean
+  relationship: adapts
+  note: The port combines the five modules through the uniform bound from the Lean 4.32.1 development.
+    It adapts the membership argument from Audit.lean to state the test directly as a congruence.
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
+  - 11A07
+status:
+  scope: The explicit finite estimate, uniform over the stated base range.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: semiprime_fermat_uniform
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Anthropic Claude
+    - OpenAI Codex
+    tool_setup: Anthropic Claude and OpenAI Codex helped draft the original proof, Lean code and
+      numerical checker. The original account credits them jointly.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Ported the Lean sources to the module system and Lean 4.37, prepared the standalone
+      statement and proof targets, assembled metadata and ran local builds and axiom checks.
+fidelity:
+  divergences: The compared theorem is the finite inequality. The asymptotic corollaries, comparisons
+    with earlier exponents and questions of priority lie outside the comparison.
+review:
+  status: agent-reviewed
+  notes: The source records AI review and finite checks. This proof does not rely on the numerical
+    checker. No human specialist referee report is claimed.

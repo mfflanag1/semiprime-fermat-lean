@@ -3,7 +3,8 @@ project:
   name: A uniform bound for semiprime Fermat pseudoprimes
   description: For integers X ≥ 4 and 2 ≤ B ≤ X, at most 10 X^(3/4) (1 + (log X)²) positive integers
     n ≤ X are products of two primes and satisfy B^(n−1) ≡ 1 modulo n. The count includes prime
-    squares and counts each integer once.
+    squares, counts each integer once, and holds with the same constant across the stated base
+    range.
   authors:
   - Maxwell Flanagan
   responsible_maintainers:
@@ -26,8 +27,34 @@ sources:
   id: https://doi.org/10.1007/s13370-025-01338-1
   type: paper
   relationship: background
-  location: Theorem 3.1
-  note: Earlier base-two estimate discussed in the source paper. No result is imported as an axiom.
+  location: Theorem 3.1 (pp. 5–7) and Theorem 2.1 (pp. 3–4)
+  note: Proves |Q(z)| ≪ z^(4/5)/(log z)^(2/5) for unrestricted base-2 semiprime pseudoprimes
+    n = pq ≤ z (Theorem 3.1, p. 5, where prime squares are not excluded, base 2 is fixed and the
+    implied constant is unspecified) and O(z^(8/5)/(log z)^2) for balanced RSA moduli z < p < q ≤ 2z
+    (Theorem 2.1). Contextual comparison only. No result is imported as an axiom.
+- title: Two contradictory conjectures concerning Carmichael numbers
+  authors:
+  - Andrew Granville
+  - Carl Pomerance
+  id: https://doi.org/10.1090/S0025-5718-01-01355-2
+  type: paper
+  relationship: background
+  location: Section 8 and p. 908
+  note: Math. Comp. 71 (2002), no. 238, 883–908. Records the classical common-gcd criterion for
+    two-prime base-2 pseudoprimes and William Galway's conjectured X^(1/2)/(log X)^2 order
+    (verified via citation in Luca et al., p. 9, and source verification notes). Contextual only.
+- title: Fermat pseudoprimes
+  authors:
+  - Shuguang Li
+  - Carl Pomerance
+  id: https://doi.org/10.4064/aa250411-9-10
+  type: paper
+  relationship: background
+  location: Theorem 1 (verified in March 2025 author preprint)
+  note: Acta Arithmetica (published online Dec 2025). Theorem 1 proves a base-uniform upper bound
+    x^(1 − (1/2) log log log x / log log x) for sufficiently large x and 2 ≤ a ≤ x over all
+    composite Fermat pseudoprimes (a^n ≡ a mod n, without coprimality). Restricting that bound to
+    semiprimes does not give a fixed power saving. Contextual comparison only.
 related_formalizations:
 - title: Earlier Lean development in semiprime-fermat
   id: https://github.com/mfflanag1/bitsandpieces/tree/661e2e8d7907523e34cc82d6293f2f97163f1ffd/semiprime-fermat/lean
@@ -70,6 +97,12 @@ automation:
     framework: OpenAI Codex
     tool_setup: Ported the Lean sources to the module system and Lean 4.37, prepared the standalone
       statement and proof targets, assembled metadata and ran local builds and axiom checks.
+  - method: agent
+    models:
+    - Google Gemini 4 Neon
+    tool_setup: Verified primary literature and DOIs (including Luca–Ralaivaosaona–Jiménez Urroz
+      Theorem 3.1), expanded prior-work comparisons and editorial metadata in README.md and
+      formalization.yaml, and ran local build, diff and metadata validation checks.
 fidelity:
   divergences: The compared theorem is the finite inequality. The asymptotic corollaries, comparisons
     with earlier exponents and questions of priority lie outside the comparison.
